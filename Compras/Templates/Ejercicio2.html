@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Inicio de Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .form-container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .form-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .input-label {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #888;
+            display: block;
+        }
+        .input-text {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            font-size: 1em;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+        .btn-submit {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 13px 40px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-submit:hover {
+            background: #0056b3;
+        }
+        /* Estilos para el mensaje de resultado */
+        .message-box {
+            margin-top: 30px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-title">Inicio de sesión</div>
+        <form method="post">
+            <label class="input-label" for="nombre">Ingresa tu nombre</label>
+            <input type="text" name="nombre" id="nombre" class="input-text" required>
+
+            <label class="input-label" for="contrasena">Ingresa tu contraseña</label>
+            <input type="password" name="contrasena" id="contrasena" class="input-text" required>
+
+            <button type="submit" class="btn-submit">Verificar</button>
+        </form>
+
+        {% if mensaje is defined %}
+            <div class="message-box {{ clase_mensaje }}">
+                {{ mensaje }}
+            </div>
+        {% endif %}
+
+    </div>
+</body>
+</html>
+
+ {# El enlace para volver al menú principal lo mantendremos fuera del formulario #}
+        <a href="{{ url_for('index') }}" class="back-link">← Volver al Menú Principal</a>
+    </div>
+</body>
+</html>

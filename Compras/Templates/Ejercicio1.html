@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculo de compras</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .form-container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .form-title {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .input-label {
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #888;
+            display: block;
+        }
+        .input-text {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 18px;
+            font-size: 1em;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            box-sizing: border-box;
+        }
+        .btn-submit {
+            background: #007bff;
+            color: #fff;
+            border: none;
+            padding: 13px 40px;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-submit:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-title">Calculo de compras</div>
+        <form method="post">
+            <label class="input-label" for="nombre">Ingresa tu nombre</label>
+            <input type="text" name="nombre" id="nombre" class="input-text" required>
+            <label class="input-label" for="edad">Ingresa tu edad</label>
+            <input type="number" name="edad" id="edad" class="input-text" required min="0">
+            <label class="input-label" for="tarros">Ingresa la cantidad de tarros de pintura a comprar</label>
+            <input type="number" name="tarros" id="tarros" class="input-text" required min="1">
+            <button type="submit" class="btn-submit">Calcular</button>
+        </form>
+    </div>
+</body>
+</html>
+{% if calculo_hecho %}
+    <div class="resultados" style="margin-top: 30px; text-align: left; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+        <h3 style="color: #007bff; text-align: center;">Resumen de la Compra</h3>
+        <hr style="border: 0; border-top: 1px dashed #ddd; margin: 10px 0;">
+        <p>Cliente: "{{ nombre }}"</p>
+        <p>Total sin descuento: ${{ total_sin_descuento | int }}</p>
+        <p style="color: red;">Descuento Aplicado: -${{ descuento_monto | round(2) | int }}</p>
+        <h3 style="color: green; margin-top: 15px;">TOTAL A PAGAR: ${{ total_a_pagar | round(2) | int }}</h3>
+    </div>
+{% endif %}
+
+{# El enlace para volver al menú principal lo mantendremos fuera del formulario #}
+        <a href="{{ url_for('index') }}" class="back-link">← Volver al Menú Principal</a>
+    </div>
+</body>
+</html>
